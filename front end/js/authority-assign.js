@@ -51,6 +51,7 @@ function render(complaints) {
         ${statusBadgeHtml(c.status)}
         <div class="card-title">${escapeHtml(c.title)}</div>
         <div class="card-meta">${CATEGORY_LABELS[c.category] || c.category} · ${escapeHtml(c.area || "No area listed")}</div>
+        <a href="detail.html?id=${c.id}" target="_blank" style="font-family:var(--font-mono); font-size:0.7rem; color:var(--civic-blue); text-decoration:none;">View full details ↗</a>
         <div class="assign-row">
           <select class="dept-select">${deptOptions}</select>
           <button class="btn-assign">Assign</button>

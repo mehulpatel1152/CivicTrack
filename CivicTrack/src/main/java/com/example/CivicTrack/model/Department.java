@@ -1,5 +1,6 @@
 package com.example.CivicTrack.model;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;
 import lombok.*;
 
@@ -20,5 +21,6 @@ public class Department extends BaseEntity {
     private String name;
 
     @OneToMany(mappedBy = "department")
+    @JsonIgnore
     private List<Complaint> complaints;
 }

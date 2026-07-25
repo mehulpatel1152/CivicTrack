@@ -42,6 +42,9 @@
     <div class="field" id="departmentField" style="display:none;">
       <label for="department">Department</label>
       <select id="department"></select>
+      <div id="noDeptWarning" style="display:none; color:var(--alert-rust); font-size:0.8rem; margin-top:6px;">
+        No departments exist yet. <a href="admin-departments.html" style="color:var(--alert-rust);">Create one first →</a>
+      </div>
     </div>
     <button type="submit" class="btn-primary-wide" id="submitBtn">Create user</button>
   </form>

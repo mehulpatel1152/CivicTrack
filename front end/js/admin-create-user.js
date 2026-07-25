@@ -1,17 +1,29 @@
 requireRole("ADMIN");
 
+let hasDepartments = false;
+
 async function init() {
   try {
     const res = await apiRequest("/api/departments");
     const departments = await res.json();
     const select = document.getElementById("department");
-    select.innerHTML = departments.map((d) => `<option value="${d.id}">${escapeHtml(d.name)}</option>`).join("");
+
+    if (departments.length === 0) {
+      select.innerHTML = `<option value="">No departments yet</option>`;
+      hasDepartments = false;
+    } else {
+      select.innerHTML = departments.map((d) => `<option value="${d.id}">${escapeHtml(d.name)}</option>`).join("");
+      hasDepartments = true;
+    }
   } catch (err) {
-    // Department dropdown just stays empty; not fatal for non-DEPARTMENT roles.
+    document.getElementById("department").innerHTML = `<option value="">Couldn't load departments</option>`;
+    hasDepartments = false;
   }
 
   document.getElementById("role").addEventListener("change", (e) => {
-    document.getElementById("departmentField").style.display = e.target.value === "DEPARTMENT" ? "block" : "none";
+    const isDept = e.target.value === "DEPARTMENT";
+    document.getElementById("departmentField").style.display = isDept ? "block" : "none";
+    document.getElementById("noDeptWarning").style.display = isDept && !hasDepartments ? "block" : "none";
   });
 
   document.getElementById("createUserForm").addEventListener("submit", onSubmit);
@@ -25,6 +37,13 @@ async function onSubmit(e) {
   successBox.style.display = "none";
 
   const role = document.getElementById("role").value;
+
+  if (role === "DEPARTMENT" && !hasDepartments) {
+    errorBox.textContent = "No departments exist yet. Create one on the Departments page first, then come back.";
+    errorBox.classList.add("show");
+    return;
+  }
+
   const payload = {
     name: document.getElementById("name").value.trim(),
     email: document.getElementById("email").value.trim(),
